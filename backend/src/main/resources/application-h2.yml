@@ -1,0 +1,10 @@
+# Perfil alternativo SEM Docker: banco H2 salvo em arquivo na pasta ./data
+# Rodar com: ./mvnw spring-boot:run "-Dspring-boot.run.profiles=h2"
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/ponto;MODE=PostgreSQL
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true   # http://localhost:8080/h2-console

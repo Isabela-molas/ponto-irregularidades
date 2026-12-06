@@ -1,0 +1,40 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ponto-irregularidades
+
+  # Banco PostgreSQL (suba com: docker compose up -d)
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ponto
+    username: ponto
+    password: ponto123
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: false
+
+  # Spring AI usando o Groq (API compatível com OpenAI).
+  # A chave vem da variável de ambiente GROQ_API_KEY. NUNCA coloque a chave aqui.
+  ai:
+    openai:
+      api-key: ${GROQ_API_KEY:CHAVE-NAO-CONFIGURADA}
+      base-url: https://api.groq.com/openai
+      chat:
+        options:
+          model: llama-3.3-70b-versatile
+          temperature: 0.4
+    # Só usamos chat: desliga os outros modelos do starter OpenAI
+    model:
+      embedding: none
+      image: none
+      audio:
+        speech: none
+        transcription: none
+      moderation: none
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

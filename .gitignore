@@ -1,0 +1,33 @@
+# ---- Segredos (NUNCA subir) ----
+.env
+*.env
+!.env.example
+
+# ---- Java / Maven ----
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+*.log
+data/*.db
+*.mv.db
+*.trace.db
+
+# ---- IDEs ----
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# ---- Python ----
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# ---- Sistema ----
+.DS_Store
+Thumbs.db
+desktop.ini
